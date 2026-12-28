@@ -1,0 +1,328 @@
+{
+ "_about": "Invented replies in the exact shape the Anthropic Messages API sends, one for each case of the signed specification, with synthetic ids, one variant that guesses a release period, one that prices the first case in euros, one that gives its rate for three sharing, and an overloaded service. Nothing here came from a real model.",
+ "acme-gs-01": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_01"
+  },
+  "body": {
+   "id": "msg_acme_gate_01",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"107.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-02": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_02"
+  },
+  "body": {
+   "id": "msg_acme_gate_02",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"63.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 14, \"cancellation\": {\"free_until_days\": 14, \"charge_percent\": 25}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-07": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_03"
+  },
+  "body": {
+   "id": "msg_acme_gate_03",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"279.00\", \"currency\": \"GBP\", \"season_start\": \"2027-06-01\", \"season_end\": \"2027-09-15\", \"release_days\": null, \"cancellation\": {\"free_until_days\": 14, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-07-guess": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_90"
+  },
+  "body": {
+   "id": "msg_acme_gate_90",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"279.00\", \"currency\": \"GBP\", \"season_start\": \"2027-06-01\", \"season_end\": \"2027-09-15\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 14, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-09": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_04"
+  },
+  "body": {
+   "id": "msg_acme_gate_04",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"264.00\", \"currency\": \"GBP\", \"season_start\": \"2027-05-01\", \"season_end\": \"2027-09-30\", \"release_days\": null, \"cancellation\": {\"free_until_days\": 7, \"charge_percent\": 25}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-10": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_05"
+  },
+  "body": {
+   "id": "msg_acme_gate_05",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"248.00\", \"currency\": \"GBP\", \"season_start\": \"2027-06-01\", \"season_end\": \"2027-09-15\", \"release_days\": null, \"cancellation\": {\"free_until_days\": 7, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-11": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_06"
+  },
+  "body": {
+   "id": "msg_acme_gate_06",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"175.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 14, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 25}, \"rate_basis\": \"per_person\", \"occupancy\": 2}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-12": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_07"
+  },
+  "body": {
+   "id": "msg_acme_gate_07",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"247.00\", \"currency\": \"GBP\", \"season_start\": \"2027-05-01\", \"season_end\": \"2027-09-30\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 25}, \"rate_basis\": \"per_person\", \"occupancy\": 2}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-13": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_08"
+  },
+  "body": {
+   "id": "msg_acme_gate_08",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"136.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 14, \"cancellation\": {\"free_until_days\": 30, \"charge_percent\": 50}, \"rate_basis\": \"per_person\", \"occupancy\": 2}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-14": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_09"
+  },
+  "body": {
+   "id": "msg_acme_gate_09",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"205.00\", \"currency\": \"EUR\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 21, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-15": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_10"
+  },
+  "body": {
+   "id": "msg_acme_gate_10",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"191.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 50}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "overloaded": {
+  "status": 529,
+  "headers": {
+   "request-id": "req_acme_gate_99"
+  },
+  "body": {
+   "type": "error",
+   "error": {
+    "type": "overloaded_error",
+    "message": "Overloaded"
+   }
+  }
+ },
+ "acme-gs-01-euros": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_01"
+  },
+  "body": {
+   "id": "msg_acme_gate_01_eur",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"107.00\", \"currency\": \"EUR\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-01-three-sharing": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_01"
+  },
+  "body": {
+   "id": "msg_acme_gate_01_three",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"40.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_person\", \"occupancy\": 3}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ }
+}
