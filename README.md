@@ -70,19 +70,28 @@ The key is a placeholder that Ollama ignores, and nothing leaves your computer. 
 ```sh
 ruff check .           # lint
 ruff format --check .  # layout
-pytest                 # 189 offline tests, on recorded replies
+pytest                 # 193 offline tests, on recorded replies
 ```
 
-The tests come from the build steps of the course. Each one catches a mistake the course plants on purpose, such as money read from a float, a refusal sent for repair, a row approved by the wrong role loaded, or a blocked build accepted. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on every push and pull request.
+The tests come from the build steps of the course, with four more for the changes below. Each course test catches a mistake the course plants on purpose, such as money read from a float, a refusal sent for repair, a row approved by the wrong role loaded, or a blocked build accepted. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on pushes to main and on pull requests.
 
 ## Use it for your own contracts
 
 1. Write the agreed readings of a sample of your own contracts as a golden set, in the shape of [`data/build/eval-spec.json`](supplier_extractor/data/build/eval-spec.json), and have the person who owns the catalogue sign it.
 2. Put your own supplier list in `PAID_IN` in `build.py`, with the currencies each supplier is paid in.
-3. Record your model's replies, or call a model, and run `build.py`'s `run_build` and `gate_report` on every change.
+3. Record your model's replies, or call a model, and run `build.py`'s `run_build` and `gate_report` on every change. Pass `today=` the day of the decision: without it, the gate uses the recorded demonstration's day, 22 January 2027.
 4. Keep the review queue: a person approves every row before it reaches the catalogue.
 
 Contracts hold commercial terms and sometimes names. Before you send real contracts to a model, agree with the data protection officer where the text goes, as [step 2.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/22/README.md) shows. Never put real contracts in this repository.
+
+## Changes since the course
+
+A review of this repository found edge cases that the recorded data never reaches. This repository fixes them, and [`tests/test_edge_cases.py`](tests/test_edge_cases.py) holds a test for each:
+
+- `age_bands.gate` blocks a run that gives an output twice for a case, so the result never depends on their order.
+- `build.gate` and `build.gate_report` take the day of the decision, `today`, instead of always the demonstration's day.
+- A rate per person is multiplied exactly, however many digits it has (Decimal's default keeps only 28).
+- A catalogue row whose terms are the same but whose approver changes is shown in the diff and counted as a change, so a load never writes a change nobody saw.
 
 ## Where it fits
 

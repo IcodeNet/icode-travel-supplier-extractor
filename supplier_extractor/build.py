@@ -11,7 +11,7 @@ refuses an acceptance the gate does not support. The model is played by recorded
 import json
 import re
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 from typing import Literal
@@ -157,7 +157,7 @@ def percent(part: int, whole: int) -> int:
     return (200 * part + whole) // (2 * whole) if whole else 0
 
 
-def gate(spec: Spec, run: Run) -> Gate:
+def gate(spec: Spec, run: Run, today: date = TODAY) -> Gate:
     """Step 3.3's gate. Given: nothing to write. The reasons, in this order:
 
     - Not signed off by SIGNER on a date: "the specification is not signed off by the contracts lead on a date"
@@ -175,15 +175,16 @@ def gate(spec: Spec, run: Run) -> Gate:
     - Each critical case that fails, in case order, a case listed twice included: "critical case <id> fails:
       <fields, joined with ", ">"
     Outputs are matched to cases by id, the first output for an id counting; an output for no case is ignored.
-    `percent` writes the percentages, and the pass mark's percentage is rounded to a whole number.
+    `percent` writes the percentages, and the pass mark's percentage is rounded to a whole number. `today` is the day
+    of the decision: TODAY, the recorded demonstration's day, unless the caller gives its own.
     """
     reasons: list[str] = []
     if spec.signed_off_by != SIGNER or spec.signed_on is None:
         reasons.append("the specification is not signed off by the contracts lead on a date")
     if spec.signed_on is not None and spec.signed_on < spec.prepared_on:
         reasons.append("the specification is signed before it was prepared")
-    if spec.prepared_on > TODAY or (spec.signed_on is not None and spec.signed_on > TODAY):
-        reasons.append(f"the specification is dated after today, {TODAY.isoformat()}")
+    if spec.prepared_on > today or (spec.signed_on is not None and spec.signed_on > today):
+        reasons.append(f"the specification is dated after today, {today.isoformat()}")
     valid_mark = 0.5 < spec.pass_mark <= 1
     if not valid_mark:
         reasons.append("the pass mark must be above 0.5 and at most 1")
@@ -386,7 +387,12 @@ def unit_rate(rate: Decimal | None, basis: str | None, occupancy: int | None) ->
         return None
     if basis == "per_unit":
         return rate
-    return rate * occupancy if occupancy is not None else None
+    if occupancy is None:
+        return None
+    # Exactly, whatever the number of digits: Decimal's default context keeps only 28 significant digits.
+    with localcontext() as exact:
+        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1
+        return rate * occupancy
 
 
 def rule_flags(terms: Terms, paid_in: tuple[str, ...]) -> list[tuple[str, str]]:
@@ -455,13 +461,13 @@ def run_build(client: anthropic.Anthropic, spec: Spec, build: str) -> Run:
     return Run(customer=spec.customer, build=build, spec_version=spec.version, outputs=tuple(outputs))
 
 
-def gate_report(spec: Spec, run: Run) -> dict[str, object]:
+def gate_report(spec: Spec, run: Run, today: date = TODAY) -> dict[str, object]:
     """The gate report for a run: `gate`'s result, with the build, the specification's version and no acceptance yet.
 
     Keys, in this order: "build", "spec_version", "passed", "cases_passed", "cases", "reasons" (a list),
     "accepted_by" (None).
     """
-    result = gate(spec, run)
+    result = gate(spec, run, today)
     return {
         "build": run.build,
         "spec_version": spec.version,

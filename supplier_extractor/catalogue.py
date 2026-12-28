@@ -115,6 +115,11 @@ def stored(db: sqlite3.Connection) -> dict[str, Reading]:
     return found
 
 
+def approvers(db: sqlite3.Connection) -> dict[str, str | None]:
+    """Who approved each stored row, by case id."""
+    return dict(db.execute("SELECT case_id, approved_by FROM catalogue"))
+
+
 def show(value: object) -> str:
     """A value as a person reads it (step 0.2). Given: nothing to write."""
     if isinstance(value, Decimal):
@@ -157,19 +162,25 @@ def diff(db: sqlite3.Connection, items: list[Item]) -> list[str]:
 
     - Not in the catalogue: "<id>: new"
     - In it, with fields that differ, each in FIELDS order: "<id> <field>: <stored> -> <new>", values written by `show`
+    - In it with the same fields and another approver: "<id> approved_by: <stored> -> <new>", so a load never
+      writes a change the diff did not show
     - In it and the same: nothing.
     """
-    current = stored(db)
+    current, approved = stored(db), approvers(db)
     lines: list[str] = []
     for item in items:
         before = current.get(item.case_id)
         if before is None:
             lines.append(f"{item.case_id}: new")
             continue
-        for field in FIELDS:
-            old, new = getattr(before, field), getattr(item.row, field)
-            if old != new:
-                lines.append(f"{item.case_id} {field}: {show(old)} -> {show(new)}")
+        changes = [
+            f"{item.case_id} {field}: {show(getattr(before, field))} -> {show(getattr(item.row, field))}"
+            for field in FIELDS
+            if getattr(before, field) != getattr(item.row, field)
+        ]
+        lines += changes
+        if not changes and approved[item.case_id] != item.approved_by:
+            lines.append(f"{item.case_id} approved_by: {approved[item.case_id]} -> {item.approved_by}")
     return lines
 
 
@@ -178,19 +189,20 @@ def load(db: sqlite3.Connection, items: list[Item]) -> tuple[int, int, int]:
 
     Any problem from `not_ready` refuses the whole load with ValueError, its message the problems joined with "; ",
     and nothing is written. Otherwise each item is inserted, or replaces the row with its case id, in one transaction.
-    A row the same as the stored one counts as unchanged, so loading the same items twice gives (0, 0, n).
+    A row the same as the stored one, approved by the same role, counts as unchanged, so loading the same items twice
+    gives (0, 0, n); a new approver alone counts as a change, as `diff` shows it.
     """
     problems = not_ready(items)
     if problems:
         raise ValueError("; ".join(problems))
-    current = stored(db)
+    current, approved = stored(db), approvers(db)
     added = changed = unchanged = 0
     with db:
         for item in items:
             before = current.get(item.case_id)
             if before is None:
                 added += 1
-            elif before == item.row:
+            elif before == item.row and approved[item.case_id] == item.approved_by:
                 unchanged += 1
             else:
                 changed += 1

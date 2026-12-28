@@ -15,8 +15,8 @@ python -m supplier_extractor.<module>  # run one part, e.g. supplier_extractor.b
 
 ## Rules
 
-- One module per capstone step, each standing alone as its step built it. A fix that also applies to the course's
-  solution goes to the course too, so the two stay in step.
+- One module per build step, each standing alone as its step built it. README.md's "Changes since the course"
+  lists every way the code differs from the course's solution, each with a test in `tests/test_edge_cases.py`.
 - A model's reply is data from outside: read it strictly, and leave empty and flag what does not fit. Never fill
   a default.
 - Rules about rates, seasons, currencies and release periods live in plain code in `rules.py` and `build.py`, never

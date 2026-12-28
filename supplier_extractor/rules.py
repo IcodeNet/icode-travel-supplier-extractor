@@ -10,7 +10,7 @@ Run it with `python -m supplier_extractor.rules`.
 
 import json
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Literal
 
@@ -82,7 +82,12 @@ def unit_rate(rate: Decimal | None, basis: str | None, occupancy: int | None) ->
         return None
     if basis == "per_unit":
         return rate
-    return rate * occupancy if occupancy is not None else None
+    if occupancy is None:
+        return None
+    # Exactly, whatever the number of digits: Decimal's default context keeps only 28 significant digits.
+    with localcontext() as exact:
+        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1
+        return rate * occupancy
 
 
 def rule_flags(terms: Terms, paid_in: tuple[str, ...]) -> list[tuple[str, str]]:

@@ -187,9 +187,11 @@ def case_passes(case: Case, output: Output) -> bool:
 
 def gate(spec: Spec, outputs: list[Output]) -> tuple[bool, int, list[str]]:
     """Step 3.3's gate, short: (passed, cases passed, reasons). Every case needs one output; the share passed, as a
-    fraction, must reach the pass mark, and every critical case must pass. Given: nothing to write."""
+    fraction, must reach the pass mark, and every critical case must pass. An output given twice for a case blocks the
+    run ("the run gives <id> twice"), so the result never depends on the order of the outputs."""
+    given = [output.case_id for output in outputs]
+    reasons: list[str] = [f"the run gives {cid} twice" for i, cid in enumerate(given) if cid in given[:i]]
     by_id = {output.case_id: output for output in outputs}
-    reasons: list[str] = []
     passed = 0
     for case in spec.cases:
         output = by_id.get(case.id)
