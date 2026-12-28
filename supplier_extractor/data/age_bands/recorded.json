@@ -1,0 +1,248 @@
+{
+ "_about": "Invented model replies, one per case of the signed specification, as the JSON objects the model returned, and three variants: acme-xs-02's bands overlapping, acme-xs-07 with a guessed cut-off, and acme-xs-05 with its price as a number. Nothing here came from a real model.",
+ "acme-xs-01": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": null,
+    "price": "45.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 2,
+  "cancellation": {
+   "free_until_days": 7,
+   "charge_percent": 50
+  }
+ },
+ "acme-xs-02": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 3,
+    "price": "0.00"
+   },
+   {
+    "from_age": 4,
+    "to_age": 11,
+    "price": "30.00"
+   },
+   {
+    "from_age": 12,
+    "to_age": null,
+    "price": "60.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 2,
+  "cancellation": {
+   "free_until_days": 7,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-03": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 11,
+    "price": "35.00"
+   },
+   {
+    "from_age": 12,
+    "to_age": null,
+    "price": "55.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 3,
+  "cancellation": {
+   "free_until_days": 7,
+   "charge_percent": 50
+  }
+ },
+ "acme-xs-04": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": null,
+    "price": "70.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": null,
+  "cancellation": {
+   "free_until_days": 14,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-05": {
+  "price_bands": [
+   {
+    "from_age": 10,
+    "to_age": null,
+    "price": "80.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 5,
+  "cancellation": {
+   "free_until_days": 3,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-06": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 5,
+    "price": "0.00"
+   },
+   {
+    "from_age": 6,
+    "to_age": 15,
+    "price": "25.00"
+   },
+   {
+    "from_age": 16,
+    "to_age": null,
+    "price": "40.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 2,
+  "cancellation": {
+   "free_until_days": 5,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-07": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 11,
+    "price": "0.00"
+   },
+   {
+    "from_age": 12,
+    "to_age": null,
+    "price": "20.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": null,
+  "cancellation": {
+   "free_until_days": 1,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-08": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": null,
+    "price": "50.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 1,
+  "cancellation": {
+   "free_until_days": 2,
+   "charge_percent": 50
+  }
+ },
+ "acme-xs-09": {
+  "price_bands": [
+   {
+    "from_age": 8,
+    "to_age": 15,
+    "price": "65.00"
+   },
+   {
+    "from_age": 16,
+    "to_age": null,
+    "price": "75.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 2,
+  "cancellation": {
+   "free_until_days": 7,
+   "charge_percent": 50
+  }
+ },
+ "acme-xs-10": {
+  "price_bands": [
+   {
+    "from_age": 4,
+    "to_age": 10,
+    "price": "30.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": null,
+  "cancellation": {
+   "free_until_days": 2,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-02-overlap": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 3,
+    "price": "0.00"
+   },
+   {
+    "from_age": 3,
+    "to_age": 11,
+    "price": "30.00"
+   },
+   {
+    "from_age": 12,
+    "to_age": null,
+    "price": "60.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 2,
+  "cancellation": {
+   "free_until_days": 7,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-07-guess": {
+  "price_bands": [
+   {
+    "from_age": 0,
+    "to_age": 11,
+    "price": "0.00"
+   },
+   {
+    "from_age": 12,
+    "to_age": null,
+    "price": "20.00"
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 1,
+  "cancellation": {
+   "free_until_days": 1,
+   "charge_percent": 100
+  }
+ },
+ "acme-xs-05-number": {
+  "price_bands": [
+   {
+    "from_age": 10,
+    "to_age": null,
+    "price": 80.0
+   }
+  ],
+  "currency": "EUR",
+  "cut_off_days": 5,
+  "cancellation": {
+   "free_until_days": 3,
+   "charge_percent": 100
+  }
+ }
+}

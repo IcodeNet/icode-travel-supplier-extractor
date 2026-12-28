@@ -1,0 +1,187 @@
+{
+ "_about": "Invented results of the extractor on seven of acme-travel's supplier contracts, after step 4.2, and the currencies each supplier is paid in, from acme-travel's supplier list.",
+ "customer": "acme-travel",
+ "currencies": [
+  {
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "paid_in": [
+    "GBP"
+   ]
+  },
+  {
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "paid_in": [
+    "GBP",
+    "EUR"
+   ]
+  },
+  {
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "paid_in": [
+    "GBP",
+    "EUR"
+   ]
+  },
+  {
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "paid_in": [
+    "GBP"
+   ]
+  },
+  {
+   "supplier": "Acme Bay Villas, Pefkos",
+   "paid_in": [
+    "GBP"
+   ]
+  },
+  {
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "paid_in": [
+    "GBP",
+    "EUR"
+   ]
+  },
+  {
+   "supplier": "Acme Lemon Tree Inn, Ixia",
+   "paid_in": [
+    "GBP"
+   ]
+  }
+ ],
+ "extractions": [
+  {
+   "case_id": "acme-ct-01",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "terms": {
+    "reading": {
+     "nightly_rate": "142.00",
+     "currency": "GBP",
+     "season_start": "2027-05-01",
+     "season_end": "2027-09-30",
+     "release_days": 14,
+     "cancellation": {
+      "free_until_days": 21,
+      "charge_percent": 50
+     }
+    },
+    "rate_basis": "per_unit",
+    "occupancy": null,
+    "flagged": []
+   },
+   "for_person": null
+  },
+  {
+   "case_id": "acme-ct-02",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "terms": {
+    "reading": {
+     "nightly_rate": "84.00",
+     "currency": "EUR",
+     "season_start": "2027-04-15",
+     "season_end": "2027-10-31",
+     "release_days": 21,
+     "cancellation": {
+      "free_until_days": 30,
+      "charge_percent": 25
+     }
+    },
+    "rate_basis": "per_person",
+    "occupancy": 2,
+    "flagged": []
+   },
+   "for_person": null
+  },
+  {
+   "case_id": "acme-ct-03",
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "terms": {
+    "reading": {
+     "nightly_rate": "96.00",
+     "currency": "GBP",
+     "season_start": "2027-05-01",
+     "season_end": "2027-10-15",
+     "release_days": null,
+     "cancellation": {
+      "free_until_days": 14,
+      "charge_percent": 50
+     }
+    },
+    "rate_basis": "per_unit",
+    "occupancy": null,
+    "flagged": [
+     "release_days"
+    ]
+   },
+   "for_person": null
+  },
+  {
+   "case_id": "acme-ct-04",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "terms": {
+    "reading": {
+     "nightly_rate": "78.00",
+     "currency": "GBP",
+     "season_start": "2027-09-15",
+     "season_end": "2027-06-01",
+     "release_days": 10,
+     "cancellation": {
+      "free_until_days": 7,
+      "charge_percent": 100
+     }
+    },
+    "rate_basis": "per_unit",
+    "occupancy": null,
+    "flagged": []
+   },
+   "for_person": null
+  },
+  {
+   "case_id": "acme-ct-05",
+   "supplier": "Acme Bay Villas, Pefkos",
+   "terms": {
+    "reading": {
+     "nightly_rate": "310.00",
+     "currency": "EUR",
+     "season_start": "2027-06-01",
+     "season_end": "2027-09-30",
+     "release_days": 30,
+     "cancellation": {
+      "free_until_days": 42,
+      "charge_percent": 50
+     }
+    },
+    "rate_basis": "per_unit",
+    "occupancy": null,
+    "flagged": []
+   },
+   "for_person": null
+  },
+  {
+   "case_id": "acme-ct-06",
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "terms": null,
+   "for_person": "the reply was cut off at the token limit"
+  },
+  {
+   "case_id": "acme-ct-07",
+   "supplier": "Acme Lemon Tree Inn, Ixia",
+   "terms": {
+    "reading": {
+     "nightly_rate": "120.00",
+     "currency": "GBP",
+     "season_start": "2027-05-01",
+     "season_end": "2027-09-30",
+     "release_days": 14,
+     "cancellation": {
+      "free_until_days": 21,
+      "charge_percent": 50
+     }
+    },
+    "rate_basis": "per_person",
+    "occupancy": null,
+    "flagged": []
+   },
+   "for_person": null
+  }
+ ]
+}
