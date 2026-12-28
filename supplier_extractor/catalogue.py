@@ -162,8 +162,8 @@ def diff(db: sqlite3.Connection, items: list[Item]) -> list[str]:
 
     - Not in the catalogue: "<id>: new"
     - In it, with fields that differ, each in FIELDS order: "<id> <field>: <stored> -> <new>", values written by `show`
-    - In it with the same fields and another approver: "<id> approved_by: <stored> -> <new>", so a load never
-      writes a change the diff did not show
+    - In it with another approver, after any changed fields: "<id> approved_by: <stored> -> <new>", so a load
+      never writes a change the diff did not show
     - In it and the same: nothing.
     """
     current, approved = stored(db), approvers(db)
@@ -173,13 +173,11 @@ def diff(db: sqlite3.Connection, items: list[Item]) -> list[str]:
         if before is None:
             lines.append(f"{item.case_id}: new")
             continue
-        changes = [
-            f"{item.case_id} {field}: {show(getattr(before, field))} -> {show(getattr(item.row, field))}"
-            for field in FIELDS
-            if getattr(before, field) != getattr(item.row, field)
-        ]
-        lines += changes
-        if not changes and approved[item.case_id] != item.approved_by:
+        for field in FIELDS:
+            old, new = getattr(before, field), getattr(item.row, field)
+            if old != new:
+                lines.append(f"{item.case_id} {field}: {show(old)} -> {show(new)}")
+        if approved[item.case_id] != item.approved_by:
             lines.append(f"{item.case_id} approved_by: {approved[item.case_id]} -> {item.approved_by}")
     return lines
 

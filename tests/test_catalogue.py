@@ -66,6 +66,8 @@ def test_the_given_diff():
     assert diff(open_catalogue(CATALOGUE), APPROVED) == [
         "acme-ct-01 nightly_rate: 138.00 -> 142.00",
         "acme-ct-02 nightly_rate: 84.00 -> 168.00",
+        # Not in the course's test: the diff also shows a new approver (see README, "Changes since the course").
+        "acme-ct-02 approved_by: contracts assistant -> contracts lead",
         "acme-ct-03: new",
     ]
 

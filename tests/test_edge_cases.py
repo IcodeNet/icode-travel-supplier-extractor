@@ -55,3 +55,20 @@ def test_a_new_approver_alone_is_shown_and_counted_as_a_change():
     again = first.model_copy(update={"approved_by": other})
     assert catalogue.diff(db, [again]) == [f"{first.case_id} approved_by: {first.approved_by} -> {other}"]
     assert catalogue.load(db, [again]) == (0, 1, 0)
+
+
+def test_a_new_approver_is_shown_beside_changed_terms_too():
+    rows = catalogue.read_items(catalogue.HERE / "catalogue.json", "rows")
+    db = catalogue.open_catalogue(rows)
+    first = rows[0]
+    other = "contracts lead" if first.approved_by != "contracts lead" else "contracts assistant"
+    release = first.row.release_days + 1
+    both = first.model_copy(
+        update={"approved_by": other, "row": first.row.model_copy(update={"release_days": release})}
+    )
+    assert catalogue.diff(db, [both]) == [
+        f"{first.case_id} release_days: {first.row.release_days} -> {release}",
+        f"{first.case_id} approved_by: {first.approved_by} -> {other}",
+    ]
+    assert catalogue.load(db, [both]) == (0, 1, 0)
+    assert catalogue.approvers(db)[first.case_id] == other
