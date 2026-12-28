@@ -1,0 +1,66 @@
+{
+ "_about": "Invented review items from step 4.3's queue, after the contracts team's review: the rows people approved, and who approved them. acme-ct-03's contract states no release period; the contracts assistant confirmed it with the supplier, 14 days, and recorded it before approving the row.",
+ "customer": "acme-travel",
+ "items": [
+  {
+   "case_id": "acme-ct-01",
+   "row": {
+    "nightly_rate": "142.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-09-30",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 50
+    }
+   },
+   "approved_by": "contracts assistant"
+  },
+  {
+   "case_id": "acme-ct-02",
+   "row": {
+    "nightly_rate": "168.00",
+    "currency": "EUR",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 21,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 25
+    }
+   },
+   "approved_by": "contracts lead"
+  },
+  {
+   "case_id": "acme-ct-03",
+   "row": {
+    "nightly_rate": "96.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-10-15",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 14,
+     "charge_percent": 50
+    }
+   },
+   "approved_by": "contracts assistant"
+  },
+  {
+   "case_id": "acme-ct-04",
+   "row": {
+    "nightly_rate": "78.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 10,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 100
+    }
+   },
+   "approved_by": "contracts assistant"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icode-travel-supplier-extractor"
+version = "0.1.0"
+description = "A supplier contract and rate extractor for a tour operator: a strict reading, rules in code, a person for the rest, and a gate the customer signed."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+# The exact versions course 8, icode-course-fde-capstone, pins in its pyproject.toml.
+dependencies = [
+    "anthropic==2.25.0",
+    "httpx2==2.18.2",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.setuptools]
+packages = ["supplier_extractor"]
+
+[tool.setuptools.package-data]
+supplier_extractor = ["data/*/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["supplier_extractor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"

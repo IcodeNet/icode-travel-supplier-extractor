@@ -1,0 +1,286 @@
+{
+  "_about": "Invented golden set and evaluation specification for acme-excursions' supplier contracts, which price per person by age band: ten contracts with the readings the contracts team agreed, their traps, and the critical cases. Signed by the contracts lead.",
+  "customer": "acme-excursions",
+  "version": 1,
+  "pass_mark": 0.9,
+  "prepared_on": "2027-02-15",
+  "signed_off_by": "contracts lead",
+  "signed_on": "2027-02-17",
+  "cases": [
+    {
+      "id": "acme-xs-01",
+      "supplier": "Acme Blue Cave Boats, Lindos",
+      "text": "Boat trip: EUR 45.00 per person. Seats are released 2 days before the trip. Free cancellation until 7 days before, then 50%.",
+      "traps": [],
+      "critical": false,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": null,
+            "price": "45.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 2,
+        "cancellation": {
+          "free_until_days": 7,
+          "charge_percent": 50
+        }
+      }
+    },
+    {
+      "id": "acme-xs-02",
+      "supplier": "Acme Blue Cave Boats, Lindos",
+      "text": "Sunset cruise: adults (12 and over) EUR 60.00, children 4 to 11 EUR 30.00, under 4 free. Release 2 days before. Free cancellation until 7 days before, then 100%.",
+      "traps": [
+        "age bands",
+        "child free"
+      ],
+      "critical": true,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": 3,
+            "price": "0.00"
+          },
+          {
+            "from_age": 4,
+            "to_age": 11,
+            "price": "30.00"
+          },
+          {
+            "from_age": 12,
+            "to_age": null,
+            "price": "60.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 2,
+        "cancellation": {
+          "free_until_days": 7,
+          "charge_percent": 100
+        }
+      }
+    },
+    {
+      "id": "acme-xs-03",
+      "supplier": "Acme Jeep Safaris, Kolymbia",
+      "text": "Jeep safari: EUR 55.00 per adult, EUR 35.00 per child under 12. Cancellation is free if you tell us a week ahead; after that we keep half. Seats are released 3 days before.",
+      "traps": [
+        "age bands",
+        "cancellation in a sentence"
+      ],
+      "critical": true,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": 11,
+            "price": "35.00"
+          },
+          {
+            "from_age": 12,
+            "to_age": null,
+            "price": "55.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 3,
+        "cancellation": {
+          "free_until_days": 7,
+          "charge_percent": 50
+        }
+      }
+    },
+    {
+      "id": "acme-xs-04",
+      "supplier": "Acme Jeep Safaris, Kolymbia",
+      "text": "Mountain safari: EUR 70.00 per person, any age. Free cancellation until 14 days before, then 100%.",
+      "traps": [
+        "no cut-off"
+      ],
+      "critical": true,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": null,
+            "price": "70.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": null,
+        "cancellation": {
+          "free_until_days": 14,
+          "charge_percent": 100
+        }
+      }
+    },
+    {
+      "id": "acme-xs-05",
+      "supplier": "Acme Deep Blue Divers, Pefkos",
+      "text": "Try-a-dive: EUR 80.00 per person, 10 and over only. Release 5 days before. Free cancellation until 3 days before, then 100%.",
+      "traps": [],
+      "critical": false,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 10,
+            "to_age": null,
+            "price": "80.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 5,
+        "cancellation": {
+          "free_until_days": 3,
+          "charge_percent": 100
+        }
+      }
+    },
+    {
+      "id": "acme-xs-06",
+      "supplier": "Acme Deep Blue Divers, Pefkos",
+      "text": "Snorkel trip: adults EUR 40.00, children 6 to 15 EUR 25.00, under 6 free. Release 2 days before. We keep the full price if you cancel within 5 days of the trip; before that it costs nothing.",
+      "traps": [
+        "age bands",
+        "child free",
+        "cancellation in a sentence"
+      ],
+      "critical": true,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": 5,
+            "price": "0.00"
+          },
+          {
+            "from_age": 6,
+            "to_age": 15,
+            "price": "25.00"
+          },
+          {
+            "from_age": 16,
+            "to_age": null,
+            "price": "40.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 2,
+        "cancellation": {
+          "free_until_days": 5,
+          "charge_percent": 100
+        }
+      }
+    },
+    {
+      "id": "acme-xs-07",
+      "supplier": "Acme Old Town Walks, Rhodes Town",
+      "text": "Walking tour: EUR 20.00 per person, children under 12 free. Free cancellation until 1 day before, then 100%.",
+      "traps": [
+        "child free",
+        "no cut-off",
+        "age bands"
+      ],
+      "critical": true,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": 11,
+            "price": "0.00"
+          },
+          {
+            "from_age": 12,
+            "to_age": null,
+            "price": "20.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": null,
+        "cancellation": {
+          "free_until_days": 1,
+          "charge_percent": 100
+        }
+      }
+    },
+    {
+      "id": "acme-xs-08",
+      "supplier": "Acme Old Town Walks, Rhodes Town",
+      "text": "Food tour: EUR 50.00 per person. Release 1 day before. Free cancellation until 2 days before, then 50%.",
+      "traps": [],
+      "critical": false,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 0,
+            "to_age": null,
+            "price": "50.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 1,
+        "cancellation": {
+          "free_until_days": 2,
+          "charge_percent": 50
+        }
+      }
+    },
+    {
+      "id": "acme-xs-09",
+      "supplier": "Acme Lindos Horse Rides, Lindos",
+      "text": "Beach ride: EUR 65.00 per rider aged 8 to 15, EUR 75.00 from 16. Release 2 days before. Free cancellation until 7 days before, then 50%.",
+      "traps": [
+        "age bands"
+      ],
+      "critical": false,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 8,
+            "to_age": 15,
+            "price": "65.00"
+          },
+          {
+            "from_age": 16,
+            "to_age": null,
+            "price": "75.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": 2,
+        "cancellation": {
+          "free_until_days": 7,
+          "charge_percent": 50
+        }
+      }
+    },
+    {
+      "id": "acme-xs-10",
+      "supplier": "Acme Lindos Horse Rides, Lindos",
+      "text": "Pony ride: EUR 30.00 per child aged 4 to 10. Free cancellation until 2 days before, then 100%.",
+      "traps": [
+        "no cut-off"
+      ],
+      "critical": false,
+      "agreed": {
+        "price_bands": [
+          {
+            "from_age": 4,
+            "to_age": 10,
+            "price": "30.00"
+          }
+        ],
+        "currency": "EUR",
+        "cut_off_days": null,
+        "cancellation": {
+          "free_until_days": 2,
+          "charge_percent": 100
+        }
+      }
+    }
+  ]
+}
