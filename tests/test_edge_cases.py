@@ -81,5 +81,17 @@ def test_a_partys_price_is_added_up_exactly_however_many_digits_it_has():
     assert age_bands.party_price((band,), [40, 38]) == Decimal("199999999999999999999999999.98")
 
 
+def test_a_partys_price_is_exact_when_the_prices_have_different_places():
+    # Two digits each, but 32 places apart: a precision from the digits alone gives 1.00E+30, losing the penny.
+    big = age_bands.Band(from_age=0, to_age=17, price=Decimal("1E+30"))
+    small = age_bands.Band(from_age=18, to_age=None, price=Decimal("0.01"))
+    assert age_bands.party_price((big, small), [9, 40]) == Decimal("1000000000000000000000000000000.01")
+
+
+def test_a_partys_price_keeps_the_carry_of_many_people():
+    nines = age_bands.Band(from_age=0, to_age=None, price=Decimal("9" * 30))
+    assert age_bands.party_price((nines,), [30] * 12) == Decimal(int("9" * 30) * 12)
+
+
 def test_a_percentage_is_rounded_half_up_to_a_whole_number():
     assert [build.percent(1, 8), build.percent(1, 3), build.percent(2, 3), build.percent(0, 0)] == [13, 33, 67, 0]
