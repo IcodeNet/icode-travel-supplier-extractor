@@ -10,7 +10,7 @@ without the message around it: step 4.2 tests whole replies). Run it with `pytho
 import json
 import re
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -163,14 +163,17 @@ def read_output(case_id: str, raw: object) -> Output:
 
 def party_price(bands: tuple[Band, ...], ages: list[int]) -> Decimal | None:
     """The price for a party, one person per age: the sum of each person's band price, or None when an age falls
-    in no band (a five-year-old on a dive from age 10). An empty party costs 0."""
-    total = Decimal("0")
+    in no band (a five-year-old on a dive from age 10). An empty party costs 0. The sum is exact, however many digits
+    the prices have: Decimal's default context keeps only 28 significant digits."""
+    chosen = []
     for age in ages:
         band = next((b for b in bands if b.from_age <= age and (b.to_age is None or age <= b.to_age)), None)
         if band is None:
             return None
-        total += band.price
-    return total
+        chosen.append(band.price)
+    with localcontext() as exact:
+        exact.prec = max((len(price.as_tuple().digits) for price in chosen), default=1) + len(str(len(chosen))) + 1
+        return sum(chosen, Decimal("0"))
 
 
 def case_passes(case: Case, output: Output) -> bool:

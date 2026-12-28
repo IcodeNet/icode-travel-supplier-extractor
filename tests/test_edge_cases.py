@@ -35,6 +35,8 @@ def test_the_gate_takes_the_day_of_the_decision():
     run = build.run_build(client, later, "v0.4")
     assert "the specification is dated after today, 2027-01-22" in build.gate(later, run).reasons
     assert build.gate(later, run, today=date(2027, 2, 1)).passed
+    assert build.gate_report(later, run)["passed"] is False
+    assert build.gate_report(later, run, today=date(2027, 2, 1))["passed"] is True
 
 
 def test_a_rate_per_person_with_many_digits_is_multiplied_exactly():
@@ -72,3 +74,12 @@ def test_a_new_approver_is_shown_beside_changed_terms_too():
     ]
     assert catalogue.load(db, [both]) == (0, 1, 0)
     assert catalogue.approvers(db)[first.case_id] == other
+
+
+def test_a_partys_price_is_added_up_exactly_however_many_digits_it_has():
+    band = age_bands.Band(from_age=0, to_age=None, price=Decimal("99999999999999999999999999.99"))
+    assert age_bands.party_price((band,), [40, 38]) == Decimal("199999999999999999999999999.98")
+
+
+def test_a_percentage_is_rounded_half_up_to_a_whole_number():
+    assert [build.percent(1, 8), build.percent(1, 3), build.percent(2, 3), build.percent(0, 0)] == [13, 33, 67, 0]

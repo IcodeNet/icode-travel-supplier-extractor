@@ -44,7 +44,7 @@ pip install -e ".[dev]"
 
 python -m supplier_extractor.rules       # the review queue, riskiest first
 python -m supplier_extractor.catalogue   # the diff, then a first and a second load
-python -m supplier_extractor.build       # build v0.4's gate report: 10 of 10, passed, accepted by the contracts lead
+python -m supplier_extractor.build       # the gate report of the recorded build, version 0.4: 10 of 10, passed, accepted
 ```
 
 Every module in the table runs the same way: `python -m supplier_extractor.<module>`.
@@ -70,10 +70,10 @@ The key is a placeholder that Ollama ignores, and nothing leaves your computer. 
 ```sh
 ruff check .           # lint
 ruff format --check .  # layout
-pytest                 # 194 offline tests, on recorded replies
+pytest                 # 236 offline tests, on recorded replies
 ```
 
-The tests come from the build steps of the course, with five more for the changes below. Each course test catches a mistake the course plants on purpose, such as money read from a float, a refusal sent for repair, a row approved by the wrong role loaded, or a blocked build accepted. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on pushes to main and on pull requests.
+The tests come from the build steps of the course, with six more for the changes below, and step 3.3's tests of the gate ([`tests/test_gate.py`](tests/test_gate.py)), added after an independent review. Each course test catches a mistake the course plants on purpose, such as money read from a float, a refusal sent for repair, a row approved by the wrong role loaded, or a blocked build accepted. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on pushes to main and on pull requests.
 
 ## Use it for your own contracts
 
@@ -91,8 +91,8 @@ A review of this repository found edge cases that the recorded data never reache
 
 - `age_bands.gate` blocks a run that gives an output twice for a case, so the result never depends on their order.
 - `build.gate` and `build.gate_report` take the day of the decision, `today`, instead of always the demonstration's day.
-- A rate per person is multiplied exactly, however many digits it has (Decimal's default keeps only 28).
-- A new approver for a catalogue row is shown in the diff, beside any changed terms, and a row whose only change is its approver counts as changed, so a load never writes a change nobody saw. The course's given-diff test gains the line for acme-ct-02's new approver.
+- A rate per person is multiplied exactly, and a party's price added up exactly, however many digits they have (Decimal's default keeps only 28).
+- A new approver for a catalogue row is shown in the diff, beside any changed terms, and a row whose only change is its approver counts as changed, so a load never writes a change nobody saw. The course's given-diff test gains the line for the new approver of the second recorded contract, acme-ct-02.
 
 ## Where it fits
 
